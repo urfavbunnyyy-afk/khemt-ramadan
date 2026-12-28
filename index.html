@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خيمة النجع الليبية - جهز خيمتك</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body {
+      background: #e6d5bc; color: #3d2314;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; padding: 8px;
+    }
+
+    .app-container {
+      width: 100%; max-width: 430px; background: #fffaf2;
+      border-radius: 26px; overflow: hidden;
+      box-shadow: 0 12px 32px rgba(61, 35, 20, 0.3);
+      position: relative; border: 3px solid #6e2c14;
+    }
+
+    /* ================= المشهد 3D ================= */
+    .scene {
+      position: relative; width: 100%; height: 450px;
+      background: linear-gradient(to bottom, #f5e9d3 0%, #ecd9ba 55%, #d8bc91 100%);
+      overflow: hidden;
+    }
+
+    .top-bar {
+      position: absolute; top: 10px; right: 10px; left: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 40; gap: 4px;
+    }
+    .badge-title {
+      background: #5c220e; color: #fff; padding: 5px 11px;
+      border-radius: 20px; font-size: 0.72rem; font-weight: bold;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.25); white-space: nowrap;
+    }
+    .countdown-badge {
+      background: #8c3b1e; color: #fff; padding: 5px 9px;
+      border-radius: 20px; font-size: 0.68rem; font-weight: bold;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.25); white-space: nowrap;
+    }
+
+    /* عناصر الزينة */
+    .tent { position: absolute; top: 58px; right: 50px; width: 215px; z-index: 2; filter: drop-shadow(0 8px 12px rgba(0,0,0,0.2)); }
+    .palm {
+      position: absolute; top: 50px; left: 8px; width: 120px; z-index: 3;
+      transform-origin: bottom center;
+      animation: windSway 5s ease-in-out infinite;
+      filter: drop-shadow(0 5px 8px rgba(0,0,0,0.2));
+    }
+    @keyframes windSway {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    .camel {
+      position: absolute; top: 100px; right: 6px; width: 85px; z-index: 3;
+      transform-origin: bottom center;
+      animation: breathe 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+    }
+    .tbn { position: absolute; top: 165px; right: 12px; width: 78px; z-index: 3; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); }
+    .sheep {
+      position: absolute; top: 200px; right: 70px; width: 64px; z-index: 4;
+      transform-origin: bottom center;
+      animation: breathe 2.7s ease-in-out infinite;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(1, 1); }
+      50% { transform: scale(1.035, 1.05); }
+    }
+
+    .pots { position: absolute; bottom: 120px; left: 6px; width: 105px; z-index: 5; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); }
+    .bakhoor { position: absolute; bottom: 105px; left: 108px; width: 58px; z-index: 6; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.22)); }
+    .rug { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 95%; height: 145px; object-fit: fill; z-index: 4; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.28)); }
+    .bed { position: absolute; bottom: 55px; right: 12px; width: 110px; z-index: 6; filter: drop-shadow(0 5px 8px rgba(0,0,0,0.25)); }
+    .cat {
+      position: absolute; bottom: 20px; right: 40px; width: 65px; z-index: 7;
+      transform-origin: bottom center;
+      animation: breathe 3.8s ease-in-out infinite;
+      filter: drop-shadow(0 3px 5px rgba(0,0,0,0.22));
+    }
+
+    /* ------- البنت + أنميشن التنفس + الرمش ------- */
+    .character-wrap {
+      position: absolute; bottom: 30px; left: 50%;
+      transform: translateX(-50%);
+      width: 160px; height: 220px; z-index: 9;
+      pointer-events: none;
+      animation: girlBreathe 4s ease-in-out infinite;
+    }
+    @keyframes girlBreathe {
+      0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+      50% { transform: translateX(-50%) translateY(-2px) scale(1.015); }
+    }
+
+    .character {
+      width: 100%; height: 100%; object-fit: contain;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.32));
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .character.switching { opacity: 0; transform: scale(0.92); }
+
+    /* جفون العين للرمش (تظهر لثواني كل 4 ثواني) */
+    .eyelids {
+      position: absolute; top: 41px; left: 50%;
+      transform: translateX(-50%);
+      width: 46px; height: 14px; z-index: 11;
+      display: flex; justify-content: space-between;
+      pointer-events: none;
+    }
+    .eyelid {
+      width: 17px; height: 6px; border-radius: 50%;
+      background: #e2b696;
+      opacity: 0;
+      transform: scaleY(0.2);
+      animation: blinkAnim 4.2s infinite;
+    }
+    .eyelid:last-child { animation-delay: 0.02s; }
+    @keyframes blinkAnim {
+      0%, 92%, 100% { opacity: 0; transform: scaleY(0.2); }
+      94%, 96% { opacity: 1; transform: scaleY(1); }
+      98% { opacity: 0; transform: scaleY(0.2); }
+    }
+
+    /* بخار الشاهي */
+    .steam {
+      position: absolute; top: 112px; left: 48%;
+      width: 14px; height: 28px; z-index: 10;
+      pointer-events: none;
+    }
+    .steam span {
+      position: absolute; bottom: 0; left: 0;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(255,255,255,0.85);
+      filter: blur(1px);
+      animation: riseSteam 2.2s infinite ease-in-out;
+    }
+    .steam span:nth-child(2) { left: 5px; animation-delay: 0.8s; }
+    .steam span:nth-child(3) { left: 2px; animation-delay: 1.5s; }
+    @keyframes riseSteam {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      40% { opacity: 0.9; }
+      100% { transform: translateY(-26px) scale(1.6); opacity: 0; }
+    }
+
+    /* الأكلات فوق الفراش */
+    .plates-area {
+      position: absolute; bottom: 12px; left: 50%;
+      transform: translateX(-50%);
+      width: 78%; display: flex; flex-wrap: wrap;
+      justify-content: center; align-items: center; gap: 4px;
+      z-index: 12; pointer-events: none;
+    }
+    .guest-dish {
+      width: 64px; height: 64px; object-fit: contain;
+      filter: drop-shadow(0 5px 7px rgba(0,0,0,0.38));
+      animation: dishPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes dishPop {
+      from { transform: scale(0.2) translateY(20px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    /* لوحة التحكم */
+    .control-panel {
+      background: #fffaf2; padding: 14px 16px 18px;
+      border-top: 4px solid #8c3b1e; border-radius: 24px 24px 0 0;
+      margin-top: -16px; position: relative; z-index: 20;
+      box-shadow: 0 -6px 16px rgba(0,0,0,0.12);
+    }
+    .question-title { font-size: 1.12rem; font-weight: 800; margin-bottom: 8px; color: #3a1d0f; }
+    .row-group { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .row-label { font-size: 0.84rem; font-weight: 700; color: #5c3a28; margin-bottom: 3px; display: block; }
+    .pill-btn {
+      background: #fff; border: 1.5px solid #d5c2b2; color: #3d2314;
+      padding: 5px 12px; border-radius: 12px; font-size: 0.84rem;
+      font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .pill-btn.active { background: #5c220e; color: #fff; border-color: #5c220e; }
+
+    .sweets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0 12px; }
+    .sweet-btn {
+      background: #f9efe2; border: 1.5px dashed #a85d3c; color: #5c220e;
+      padding: 7px 3px; border-radius: 10px; font-size: 0.75rem;
+      font-weight: 700; cursor: pointer; transition: 0.2s; text-align: center;
+    }
+    .sweet-btn.selected { background: #8c3b1e; color: #fff; border-style: solid; }
+
+    .input-field {
+      width: 100%; padding: 8px 10px; border-radius: 10px;
+      border: 1.5px solid #d5c2b2; margin-bottom: 8px; font-size: 0.88rem; background: #fff;
+    }
+    textarea.input-field { resize: none; height: 60px; }
+
+    .confirm-btn {
+      width: 100%; background: #5c220e; color: #fff; border: none;
+      padding: 11px; border-radius: 14px; font-size: 1rem;
+      font-weight: 800; cursor: pointer; box-shadow: 0 4px 10px rgba(92,34,14,0.3);
+    }
+
+    .share-box {
+      display: none; background: #fff8eb; padding: 12px;
+      border-radius: 14px; border: 2px dashed #8c3b1e; margin-top: 10px; text-align: center;
+    }
+    .share-box.show { display: block; }
+    .share-box input {
+      width: 100%; padding: 8px; margin-top: 6px; border-radius: 8px;
+      border: 1px solid #ccc; text-align: center; font-weight: bold;
+      color: #5c220e; background: #fff; direction: ltr;
+    }
+
+    .invite-card {
+      display: none; background: #fff8eb; padding: 14px;
+      border-radius: 16px; border: 2px solid #8c3b1e; margin-top: 12px; text-align: center;
+    }
+    .invite-card.show { display: block; }
+    .invite-card h3 { color: #5c220e; margin-bottom: 6px; font-size: 1.05rem; }
+    .invite-card p { font-size: 0.86rem; line-height: 1.7; color: #3d2314; }
+    .invite-msg-box {
+      background: #fff; border: 1.5px dashed #8c3b1e;
+      padding: 8px; border-radius: 10px; margin-top: 8px;
+      font-weight: bold; color: #6e2c14;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <div class="scene">
+      <img src="tent.png" class="tent" alt="خيمة النجع">
+      <img src="palm.png" class="palm" alt="نخلة">
+      <img src="camel.png" class="camel" alt="جمل">
+      <img src="tbn.png" class="tbn" alt="تبن">
+      <img src="sheep.png" class="sheep" alt="خروف">
+      <img src="pots.png" class="pots" alt="جرار وفوانيس">
+      <img src="5oor.png" class="bakhoor" alt="بخور">
+      <img src="rug.png" class="rug" alt="فراش سدو">
+      <img src="bed.png" class="bed" alt="جلسة أرضية">
+      <img src="cat.png" class="cat" alt="قطة">
+
+      <div class="top-bar">
+        <div class="badge-title" id="tentNameBadge">🌴 خيمة النجع</div>
+        <div class="countdown-badge" id="ramadanCountdown">🌙 رمضان</div>
+        <div class="badge-title" id="liveOutfitBadge">غرباوي</div>
+      </div>
+
+      <!-- البنت + الرمش + البخار -->
+      <div class="character-wrap">
+        <img id="char3d" class="character" src="gharbawi.png" alt="بنت بالبدلة الليبية">
+        <div class="eyelids">
+          <div class="eyelid"></div>
+          <div class="eyelid"></div>
+        </div>
+        <div class="steam">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="plates-area" id="platesArea"></div>
+    </div>
+
+    <!-- الشاشة الرئيسية -->
+    <div class="control-panel" id="roleScreen">
+      <div class="question-title">شن تبي تدير؟</div>
+      <p style="font-size:0.85rem; color:#666; margin-bottom:12px;">
+        جهّز خيمتك وابعث الكود لأهلك وأحبابك، ولا ادخل خيمة صاحبك وحط له ضيافة ليبية ورسالة.
+      </p>
+      <button class="confirm-btn" style="margin-bottom:8px;" onclick="startOwnerMode()">
+        🏕️ جهّز خيمتك (صاحب الخيمة)
+      </button>
+      <button class="confirm-btn" style="background:#8c3b1e;" onclick="startGuestMode()">
+        🍲 ادخل خيمة واهدِ ضيافة (ضيف)
+      </button>
+    </div>
+
+    <!-- شاشة صاحب الخيمة -->
+    <div class="control-panel hidden" id="ownerScreen">
+      <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:0.8rem; color:#777;">
+        <span style="cursor:pointer; text-decoration:underline;" onclick="goHome()">رجوع</span>
+        <span>تجهيز الخيمة</span>
+      </div>
+      <div class="question-title">جهّز خيمتك 🌴</div>
+      <label class="row-label">اسم خيمتك (مثلاً: خيمة ياسمين):</label>
+      <input type="text" id="ownerTentName" class="input-field" placeholder="اكتب اسم خيمتك...">
+      <label class="row-label">اختر البدلة التراثية:</label>
+      <div class="row-group">
+        <button class="pill-btn active" onclick="switchOutfit('غرباوي', 'gharbawi.png', this)">غرباوي</button>
+        <button class="pill-btn" onclick="switchOutfit('شرقاوي', 'sharqawi.png', this)">شرقاوي</button>
+        <button class="pill-btn" onclick="switchOutfit('جنوبي', 'janoubi.png', this)">جنوبي</button>
+        <button class="pill-btn" onclick="switchOutfit('وسطى', 'wosta.png', this)">وسطى</button>
+      </div>
+      <button class="confirm-btn" onclick="generateTentLink()">تمّم الخيمة وطلّع الكود 🔗</button>
+      <div class="share-box" id="shareBox">
+        <strong>✅ خيمتك جاهزة! انسخ الكود وابعثه لأهلك وأخويّاك:</strong>
+        <input type="text" id="generatedCode" readonly onclick="this.select()">
+        <button class="confirm-btn" style="margin-top:8px; padding:8px; font-size:0.85rem;" onclick="copyCode()">📋 نسخ الكود</button>
+      </div>
+    </div>
+
+    <!-- شاشة الضيف -->
+    <div class="control-panel hidden" id="guestScreen">
+      <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:0.8rem; color:#777;">
+        <span style="cursor:pointer; text-decoration:underline;" onclick="goHome()">رجوع</span>
+        <span>ضيافة الخيمة</span>
+      </div>
+      <label class="row-label">حط كود خيمة صاحبك هنا:</label>
+      <input type="text" id="inputOwnerCode" class="input-field" placeholder="الصق كود الخيمة هنا...">
+      <button class="pill-btn" style="width:100%; margin-bottom:10px; padding:8px;" onclick="loadFriendTent()">فتح الخيمة 🚪</button>
+
+      <div id="guestActions" class="hidden">
+        <div class="question-title" id="guestWelcomeTitle">وصلتك ضيافة من الخيمة!</div>
+        <label class="row-label">اختر أكلة أو حلوة ليبية وحدة تهديها لصاحب الخيمة:</label>
+        <div class="sweets-grid" id="guestSweetsGrid">
+          <button class="sweet-btn" onclick="pickSingleSweet('شربة ليبية', 'shorba.png', this)">شربة ليبية</button>
+          <button class="sweet-btn" onclick="pickSingleSweet('عصبان', 'osban.png', this)">عصبان</button>
+          <button class="sweet-btn" onclick="pickSingleSweet('بوريك', 'burek.png', this)">بوريك ليبي</button>
+          <button class="sweet-btn" onclick="pickSingleSweet('إمبطن', 'mbatten.png', this)">إمبطن</button>
+          <button class="sweet-btn" onclick="pickSingleSweet('عصيدة', 'asida.png', this)">عصيدة ليبية</button>
+          <button class="sweet-btn" onclick="pickSingleSweet('سفنز', 'sfenz.png', this)">سفنز ليبي</button>
+          <button class="sweet-btn" onclick="pickSingleSweet('مقروض', 'maqrood.png', this)">مقروض</button>
+          <button class="sweet-btn" onclick="pickSingleSweet('غريبة', 'ghriba.png', this)">غريبة ليبية</button>
+          <button class="sweet-btn" onclick="pickSingleSweet('قرينات سكر', 'grinat.png', this)">قرينات سكر</button>
+          <button class="sweet-btn" onclick="pickSingleSweet('كعك حلو', 'kaak.png', this)">كعك حلو</button>
+          <button class="sweet-btn" onclick="pickSingleSweet('عالة شاهي', 'shahi.png', this)">عالة شاهي</button>
+        </div>
+        <label class="row-label">اسمك:</label>
+        <input type="text" id="guestName" class="input-field" placeholder="اكتب اسمك...">
+        <label class="row-label">رسالتك لصاحب الخيمة:</label>
+        <textarea id="guestMsg" class="input-field" placeholder="اكتب تهنئتك أو رسالتك..."></textarea>
+        <button class="confirm-btn" onclick="sendGuestGift()">🎁 حط ضيافتك في الخيمة!</button>
+        <div class="invite-card" id="guestResultCard">
+          <h3 id="resultTitle">🎁 وصلتك ضيافة في الخيمة!</h3>
+          <p id="resultDetails"></p>
+          <div class="invite-msg-box" id="resultMsgBox"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const char3d = document.getElementById('char3d');
+    const platesArea = document.getElementById('platesArea');
+    let currentOwner = { name: 'خيمة النجع', outfit: 'غرباوي', img: 'gharbawi.png' };
+    let pickedSweet = null;
+
+    function updateRamadanCountdown() {
+      const badge = document.getElementById('ramadanCountdown');
+      const now = new Date();
+      let ramadanDate = new Date(now.getFullYear(), 1, 18);
+      if (now > new Date(now.getFullYear(), 2, 20)) {
+        ramadanDate = new Date(now.getFullYear() + 1, 1, 8);
+      }
+      const diff = ramadanDate - now;
+      if (diff <= 0) { badge.textContent = '🌙 رمضان مبارك'; return; }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      badge.textContent = `🌙 باقي ${days} يوم`;
+    }
+    updateRamadanCountdown();
+
+    function goHome() {
+      document.getElementById('roleScreen').classList.remove('hidden');
+      document.getElementById('ownerScreen').classList.add('hidden');
+      document.getElementById('guestScreen').classList.add('hidden');
+    }
+    function startOwnerMode() {
+      document.getElementById('roleScreen').classList.add('hidden');
+      document.getElementById('ownerScreen').classList.remove('hidden');
+    }
+    function startGuestMode() {
+      document.getElementById('roleScreen').classList.add('hidden');
+      document.getElementById('guestScreen').classList.remove('hidden');
+    }
+
+    function switchOutfit(name, imagePath, btn) {
+      document.querySelectorAll('#ownerScreen .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('liveOutfitBadge').textContent = name;
+      currentOwner.outfit = name;
+      currentOwner.img = imagePath;
+
+      char3d.classList.add('switching');
+      setTimeout(() => {
+        char3d.src = imagePath;
+        char3d.classList.remove('switching');
+      }, 180);
+    }
+
+    function generateTentLink() {
+      const tentName = document.getElementById('ownerTentName').value.trim() || 'خيمة النجع';
+      document.getElementById('tentNameBadge').textContent = '🌴 ' + tentName;
+
+      const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
+        n: tentName, o: currentOwner.outfit, i: currentOwner.img
+      }))));
+
+      document.getElementById('generatedCode').value = payload;
+      document.getElementById('shareBox').classList.add('show');
+    }
+
+    function copyCode() {
+      const input = document.getElementById('generatedCode');
+      input.select();
+      navigator.clipboard.writeText(input.value);
+      alert('تم نسخ كود الخيمة! ابعثه لأخويّاك وأهلك.');
+    }
+
+    function loadFriendTent() {
+      const code = document.getElementById('inputOwnerCode').value.trim();
+      try {
+        const data = JSON.parse(decodeURIComponent(escape(atob(code))));
+        currentOwner = { name: data.n, outfit: data.o, img: data.i };
+        document.getElementById('tentNameBadge').textContent = '🌴 ' + data.n;
+        document.getElementById('liveOutfitBadge').textContent = data.o;
+        char3d.src = data.i;
+        document.getElementById('guestWelcomeTitle').textContent = `وصلتك دعوة من ${data.n} (${data.o})!`;
+      } catch (e) {
+        currentOwner.name = code || 'خيمة النجع';
+        document.getElementById('tentNameBadge').textContent = '🌴 ' + currentOwner.name;
+      }
+      document.getElementById('guestActions').classList.remove('hidden');
+    }
+
+    function pickSingleSweet(name, imgFile, btn) {
+      document.querySelectorAll('#guestSweetsGrid .sweet-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      pickedSweet = { name, imgFile };
+
+      platesArea.innerHTML = '';
+      const dish = document.createElement('img');
+      dish.src = imgFile;
+      dish.alt = name;
+      dish.className = 'guest-dish';
+      platesArea.appendChild(dish);
+    }
+
+    function sendGuestGift() {
+      const sender = document.getElementById('guestName').value.trim() || 'ضيف';
+      const msg = document.getElementById('guestMsg').value.trim() || 'كل عام وأنتم بخير 🌙';
+      const dishText = pickedSweet ? pickedSweet.name : 'ما اختار أكلة';
+
+      document.getElementById('resultTitle').textContent = `🎁 وصلتك ضيافة في ${currentOwner.name}!`;
+      document.getElementById('resultDetails').innerHTML =
+        `<strong>اللي جالس:</strong> بنت (${currentOwner.outfit})<br>` +
+        `<strong>الضيافة المهداة:</strong> ${dishText}<br>` +
+        `<strong>من طرف:</strong> ${sender}`;
+      document.getElementById('resultMsgBox').textContent = `💌 "${msg}"`;
+
+      document.getElementById('guestResultCard').classList.add('show');
+    }
+  </script>
+</body>
+</html>
